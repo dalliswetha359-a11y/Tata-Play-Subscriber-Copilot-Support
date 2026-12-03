@@ -156,4 +156,3 @@ if __name__ == "__main__":
         print("%-10s  %-6s  %5d  %5d  %-22s  %s" % (r["subscriber_id"], fx["risk_band"], fx["tenure_months"],
               fx["failed_recharges_6m"], ok, b["policy_source"]))
     assert len(valid) == 15 and ok_all
-    print("\nAll D5 checks passed")

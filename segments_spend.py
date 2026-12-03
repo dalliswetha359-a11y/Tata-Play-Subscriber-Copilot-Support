@@ -128,4 +128,3 @@ print("\nTop 15 by revenue at risk:"); print(top.round(2).to_string(index=False)
 print("Sum of revenue at risk: INR %.0f | actually churned: %d of 15" % (
     top.revenue_at_risk_inr.sum(), top.churned.sum()))
 assert len(top) == 15 and top.churned.sum() >= 9
-print("\nAll Part C checks passed")

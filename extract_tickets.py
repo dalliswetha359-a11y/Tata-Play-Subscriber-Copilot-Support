@@ -113,4 +113,3 @@ assert (first, after1, manual) == (118, 28, 4)
 assert sum(kinds.values()) == 32 and c.stats["rate_limited"] == 23
 assert len(records) == 146 and sum(x.wants_refund for x in records) == 31
 assert sum(x.subscriber_id is None for x in records) == 75
-print("\nAll D3 checks passed")

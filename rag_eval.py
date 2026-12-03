@@ -86,4 +86,3 @@ print("\nsize 200 / overlap 30: %d chunks | fact in top-3 chunks: %d of 12 | gro
       % (n2, in_top3, ok(no_thr)))
 print("   (with the 0.32-style threshold applied: %d of 12)" % ok(with_thr))
 assert n2 == 25
-print("\nAll D4 checks passed")

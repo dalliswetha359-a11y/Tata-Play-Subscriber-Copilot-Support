@@ -37,5 +37,3 @@ for _ in range(30):
 print("(d) rate-limited responses recovered:", c.stats["rate_limited"],
       "| total calls to post:", mock_llm._state["calls"])
 assert c.stats["rate_limited"] == 3 and mock_llm._state["calls"] == 33
-
-print("\nAll D1 checks passed")

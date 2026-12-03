@@ -226,4 +226,3 @@ scores = pd.DataFrame({
 assert len(scores) == 480
 scores.to_csv("outputs/test_scores.csv", index=False)
 print("Wrote outputs/test_scores.csv:", scores.shape, "| selected:", selected, "| threshold:", sel_t)
-print("\nAll Part B checks passed")

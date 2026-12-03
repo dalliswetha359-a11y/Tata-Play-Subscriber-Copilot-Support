@@ -73,4 +73,3 @@ print("\nFew-shot mistakes (%d):" % len(wrong))
 for r in wrong.itertuples():
     print("  %s true=%s predicted=%s | %s" % (r.ticket_id, r.true_category, r.few_shot,
           tickets.loc[tickets.ticket_id == r.ticket_id, "text"].iloc[0]))
-print("\nAll D2 checks passed")

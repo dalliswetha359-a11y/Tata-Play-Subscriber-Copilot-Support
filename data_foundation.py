@@ -124,4 +124,3 @@ print(q4)
 assert len(q4) == 5 and round(q4.running_total.iloc[-1]) == 2490
 
 con.close()
-print("\nAll Part A checks passed")
