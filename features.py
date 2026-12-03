@@ -25,5 +25,6 @@ def build_features(subs: pd.DataFrame, rech: pd.DataFrame) -> pd.DataFrame:
     out["n_success_6m"] = out.subscriber_id.map(ok.groupby("subscriber_id").size()).fillna(0).astype(int)
     out["n_failed_6m"] = out.subscriber_id.map(bad.groupby("subscriber_id").size()).fillna(0).astype(int)
     last_ok = ok.groupby("subscriber_id")["recharge_date"].max()
-    out["recency_days"] = (SNAPSHOT - out.subscriber_id.map(last_ok)).dt.days   # NaN if none
+    last_dates = pd.Series(pd.to_datetime(last_ok.reindex(out.subscriber_id).values), index=out.index)
+    out["recency_days"] = (SNAPSHOT - last_dates).dt.days   # NaN if there is no successful recharge
     return out
