@@ -40,7 +40,120 @@ No missing value is filled in Part A. Imputation belongs inside the Part B pipel
 
 ### Audit of the raw tables
 
-<<PASTE: shape, dtypes and missing-value count and percentage for every column of subscribers.csv and recharges.csv, from the printed audit>>
+
+=== subscribers ===
+shape: (2415, 17)
+subscriber_id                  str
+city                           str
+plan_id                        str
+tenure_months                int64
+age                        float64
+payment_mode                   str
+auto_renew                     str
+add_on_count                 int64
+monthly_recharge_inr         int64
+hours_watched_per_week     float64
+hd_hours_per_week          float64
+sports_hours_per_week      float64
+channels_watched             int64
+support_calls_90d            int64
+closure_request_logged         str
+next_cycle_recharge_inr    float64
+churned                      int64
+dtype: object
+                         missing  missing_pct
+subscriber_id                  0         0.00
+city                           0         0.00
+plan_id                        0         0.00
+tenure_months                  0         0.00
+age                           99         4.10
+payment_mode                 116         4.80
+auto_renew                     0         0.00
+add_on_count                   0         0.00
+monthly_recharge_inr           0         0.00
+hours_watched_per_week         0         0.00
+hd_hours_per_week              0         0.00
+sports_hours_per_week          0         0.00
+channels_watched               0         0.00
+support_calls_90d              0         0.00
+closure_request_logged         0         0.00
+next_cycle_recharge_inr      516        21.37
+churned                        0         0.00
+
+=== recharges ===
+shape: (13055, 6)
+recharge_id      str
+subscriber_id    str
+recharge_date    str
+amount_inr       str
+status           str
+channel          str
+dtype: object
+               missing  missing_pct
+recharge_id          0          0.0
+subscriber_id        0          0.0
+recharge_date        0          0.0
+amount_inr           0          0.0
+status               0          0.0
+channel              0          0.0
+
+Audit checks passed
+
+duplicate subscriber rows removed: 15
+city values changed: 892
+auto_renew values changed: 695
+ages set to missing: 6
+churn rate: 21.42%
+Subscriber cleaning checks passed
+
+duplicate recharge rows removed: 60
+orphan recharge rows removed: 10
+amounts rebuilt: 364
+Recharge cleaning checks passed
+
+--- Q1 revenue by plan ---
+      plan_name    revenue   avg_amount  subscribers
+0       Premium  1471199.0   860.350292          339
+1      Standard  1323622.0   492.602159          559
+2   Standard HD  1283471.0   645.609155          407
+3  Premium Plus  1262398.0  1075.296422          228
+4         Basic   782554.0   326.608514          493
+5    Basic Lite   334329.0   224.834566          298
+pandas check (Premium):
+                 sum        mean
+plan_name                       
+Premium    1471199.0  860.350292
+
+--- Q2 never successfully recharged ---
+76 subscribers; 68 with tenure 0
+
+--- Q3 rank-1 counts per city ---
+city
+Bengaluru    10
+Chennai      10
+Delhi         5
+Hyderabad     5
+Kolkata       2
+Mumbai        6
+Pune          4
+dtype: int64
+ROW_NUMBER = 1 per city: {'Bengaluru': 1, 'Chennai': 1, 'Delhi': 1, 'Hyderabad': 1, 'Kolkata': 1, 'Mumbai': 1, 'Pune': 1}
+
+Kolkata first four rows:
+     subscriber_id     city   total  rnk  dense_rnk  row_num
+1425       TP00074  Kolkata  6876.0    1          1        1
+1426       TP00917  Kolkata  6876.0    1          1        2
+1427       TP00143  Kolkata  6582.0    3          2        3
+1428       TP01355  Kolkata  6582.0    3          2        4
+
+--- Q4 running total TP00010 ---
+  recharge_id recharge_date  amount_inr  running_total
+0     R000053    2025-10-15       498.0          498.0
+1     R000055    2025-12-15       498.0          996.0
+2     R000056    2026-01-15       498.0         1494.0
+3     R000057    2026-02-15       498.0         1992.0
+4     R000058    2026-03-13       498.0         2490.0
+
 
 | Check | subscribers.csv | recharges.csv |
 |---|---|---|
