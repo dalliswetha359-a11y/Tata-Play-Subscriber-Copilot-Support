@@ -11,7 +11,7 @@ This project builds a retention and support copilot for a synthetic DTH operator
 
 All data is synthetic. Every language-model call goes through `mock_llm.py` (no key, no network, no cost). `generate_data.py` and `mock_llm.py` are unmodified.
 
-Versions used (the ones pinned in the brief): Python 3.12.10, pandas 3.1.1, numpy 2.4.6, scikit-learn 1.9.1, pydantic 2.14.4, langchain-core 1.8.4, chromadb 1.5.9, sentence-transformers 6.3.0 (with torch 2.15.0), joblib 1.6.0. The full list is in `requirements.txt`. Embedding function used in Part D: `SentenceTransformerEmbeddingFunction("all-MiniLM-L6-v2")` (not the ONNX fallback).
+Versions used : Python 3.12.10, pandas 3.1.1, numpy 2.4.6, scikit-learn 1.9.1, pydantic 2.14.4, langchain-core 1.8.4, chromadb 1.5.9, sentence-transformers 6.3.0 (with torch 2.15.0), joblib 1.6.0. The full list is in `requirements.txt`. Embedding function used in Part D: `SentenceTransformerEmbeddingFunction("all-MiniLM-L6-v2")` (not the ONNX fallback).
 
 ## Reproduce
 
@@ -34,9 +34,10 @@ Python 3.11 or 3.12 is required. Run every command from the repository root.
 
 ---
 
-## Part A
+## 	Part A
+##  Data Foundation: Audit, Clean, Store, Query
 
-No missing value is filled in Part A. Imputation belongs inside the Part B pipeline, after the split, so that no test row can influence the imputer.
+No missing value is filled in Audit, Clean, Store and Query. Imputation belongs inside the Part B pipeline, after the split, so that no test row can influence the imputer.
 
 ### Audit of the raw tables
 
@@ -192,6 +193,7 @@ For "the top spender per city" I would use `ROW_NUMBER()`, because it returns ex
 ---
 
 ## Part B
+## Churn Prediction
 
 ### 1. Framing
 
@@ -352,6 +354,7 @@ The selected pipeline is saved to `outputs/churn_model.joblib`; reloading it wit
 ---
 
 ## Part C
+## Segments, Spend Model and Revenue at Risk
 
 ### 1. K-means (standardised tenure_months, hours_watched_per_week and monthly_recharge_inr; all 2,400 subscribers)
 
@@ -475,6 +478,7 @@ Sum of revenue at risk: INR 8,717. 12 of the 15 actually churned (the base rate 
 ---
 
 ## Part D
+## Support Copilot: Prompts, Validation, Retrieval, Retention Briefs
 
 ### 1. Reliable client (`llm_client.py`)
 
