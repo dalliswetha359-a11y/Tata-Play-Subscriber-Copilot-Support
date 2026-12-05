@@ -37,7 +37,7 @@ Python 3.11 or 3.12 is required. Run every command from the repository root.
 ## 	Part A
 ##  Data Foundation: Audit, Clean, Store, Query
 
-No missing value is filled in Audit, Clean, Store and Query. Imputation belongs inside the Part B pipeline, after the split, so that no test row can influence the imputer.
+No missing value is filled in Part A. Imputation belongs inside the Part B pipeline, after the split, so that no test row can influence the imputer.
 
 ### Audit of the raw tables
 
